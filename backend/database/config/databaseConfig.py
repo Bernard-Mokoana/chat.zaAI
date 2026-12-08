@@ -11,13 +11,15 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-DATABASE_URL = os.environ.get("DATABASE_URL")
+DATABASE_URL = os.environ.get("DATABASE_PRIMARY_URL") or os.environ.get("DATABASE_URL")
 # REPLICA_URL = os.environ.get("DATABASE_REPLICA_URL")
 READ_FROM_REPLICA = os.environ.get("DATABASE_READ_FROM_REPLICA", "true").strip().lower() == "true"
 ALLOW_REPLICA_FALLBACK = os.environ.get("DATABASE_ALLOW_REPLICA_FALLBACK", "true").strip().lower() == "true"
 
 if not DATABASE_URL:
-    raise ValueError("DATABASE_URL environment variable must be set.")
+    raise ValueError(
+        "DATABASE_PRIMARY_URL (or DATABASE_URL) environment variable must be set."
+    )
 
 # if READ_FROM_REPLICA and not REPLICA_URL and not ALLOW_REPLICA_FALLBACK:
 #     raise ValueError(
