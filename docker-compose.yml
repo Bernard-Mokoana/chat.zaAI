@@ -29,6 +29,13 @@ services:
       - VERIFY_JWT_SECRET=${VERIFY_JWT_SECRET}
       - EXPIRES_IN=${EXPIRES_IN}
       - HASH_SALT=${HASH_SALT}
+      - CORS_ORIGIN=${CORS_ORIGIN}
+      - EMAIL_HOST=${EMAIL_HOST}
+      - EMAIL_PORT=${EMAIL_PORT}
+      - EMAIL_SECURE=${EMAIL_SECURE}
+      - EMAIL_USER=${EMAIL_USER}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD}
+      - EMAIL_FROM=${EMAIL_FROM}
     depends_on:
       - redis
     restart: always

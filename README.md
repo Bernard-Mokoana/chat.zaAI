@@ -188,7 +188,7 @@ Install from the repository root:
 pip install -r requirements.txt
 ```
 
-### `server/.env`
+### `backend/server/.env`
 
 ```env
 APP_ENV=development
@@ -201,6 +201,13 @@ JWT_SECRET=replace-with-a-long-random-secret
 REFRESH_JWT_SECRET=replace-with-a-different-long-random-secret
 VERIFY_JWT_SECRET=replace-with-another-long-random-secret
 EXPIRES_IN=15
+CORS_ORIGIN=http://localhost:3001
+EMAIL_HOST=smtp.example.com
+EMAIL_PORT=587
+EMAIL_SECURE=false
+EMAIL_USER=replace-with-smtp-username
+EMAIL_PASSWORD=replace-with-smtp-password
+EMAIL_FROM=no-reply@example.com
 ```
 
 Notes:
@@ -208,6 +215,8 @@ Notes:
 - `server/src/redis/config.py` currently reads `REDIS_URL`.
 - `backend/database/config/databaseConfig.py` prefers `DATABASE_PRIMARY_URL` and accepts `DATABASE_URL` as a legacy fallback.
 - The server requires separate `JWT_SECRET`, `REFRESH_JWT_SECRET`, and `VERIFY_JWT_SECRET` values, plus `EXPIRES_IN` in minutes.
+- Registration and password reset require valid SMTP settings; keep credentials in your local environment and never commit real values.
+- Docker Compose reads substitutions from the repository-root `.env` file or shell environment; it does not automatically load `backend/server/.env`.
 - `DATABASE_REPLICA_URL` is optional in local development when `DATABASE_ALLOW_REPLICA_FALLBACK=true`; production should provide a real read-replica URL or explicitly set `DATABASE_READ_FROM_REPLICA=false` during maintenance.
 - `python server/main.py` only starts Uvicorn when `APP_ENV=development`.
 
