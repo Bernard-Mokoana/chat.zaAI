@@ -51,7 +51,7 @@ export class ChatSocket {
     if (!this.socket || this.socket.readyState !== WebSocket.OPEN) {
       throw new Error("WebSocket is not connected");
     }
-    this.socket.send(JSON.stringify({ message }));
+    this.socket.send(message);
   }
 
   disconnect(): void {

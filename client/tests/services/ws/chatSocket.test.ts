@@ -84,15 +84,13 @@ describe("Chat Socket Service", () => {
     expect(mockParams.onError).toHaveBeenCalledTimes(1);
   });
 
-  it("Happy Path: sendMessage stringifies the payload and sends it via the native socket", () => {
+  it("Happy Path: sendMessage sends raw text via the native socket", () => {
     const socketWrapper = createChatSocket(mockParams);
     const wsInstance = MockWebSocket.instances[0];
 
     socketWrapper.sendMessage("Hello AI");
 
-    expect(wsInstance.send).toHaveBeenCalledWith(
-      JSON.stringify({ message: "Hello AI" }),
-    );
+    expect(wsInstance.send).toHaveBeenCalledWith("Hello AI");
   });
 
   it("Happy Path: disconnect explicitly closes the native socket", () => {
