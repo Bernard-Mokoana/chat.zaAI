@@ -84,9 +84,9 @@ async def main() -> None:
             except Exception:
                 pass
 
-            async_client = await redis_manager.get_async_client()
-            json_client = redis_manager.get_async_client()
-            consumer = redis_manager.consumer
+            async_client = await redis_manager.create_connection()
+            json_client = redis_manager.create_sync_json_client()
+            consumer = StreamConsumer(redis_client=async_client)
             producer = Producer(async_client)
             cache = Cache(json_client)
 
